@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CampusRide — LearnFund Africa</title>
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/XJZv8RP1/Gemini-Generated-Image-urme86urme86urme.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+        :root{--primary:#4f46e5;--primary-dark:#3730a3;--secondary:#10b981;--accent:#f59e0b;--dark:#1f2937;--light:#f9fafb;--gray:#6b7280;--gray-light:#e5e7eb;--white:#fff;--shadow:0 4px 6px -1px rgba(0,0,0,.06);--shadow-lg:0 20px 30px -12px rgba(0,0,0,.12);--radius:18px;--radius-md:12px;--radius-full:9999px;--nav-height:72px;--header-height:64px;--safe-bottom:env(safe-area-inset-bottom,0px)}
+        [data-theme="dark"]{--dark:#f5f7f4;--light:#0b0f1a;--white:#141a24;--gray:#a3adb5;--gray-light:#22303f}
+        html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+        body{font-family:'Inter',sans-serif;line-height:1.65;color:var(--dark);background:var(--light);padding-bottom:calc(var(--nav-height) + var(--safe-bottom) + 20px);transition:all .3s;overflow-x:hidden}
+        .container{max-width:480px;margin:0 auto;padding:0 16px}
+        @media(min-width:600px){.container{max-width:600px}}
+        .app-header{position:sticky;top:0;z-index:100;background:var(--white);backdrop-filter:blur(20px);border-bottom:1px solid var(--gray-light);padding:0 16px;height:var(--header-height);display:flex;align-items:center;justify-content:space-between}
+        .app-header .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--dark)}
+        .app-header .logo img{height:38px;width:auto}
+        .app-header .logo-text h1{font-size:1.15rem;font-weight:800;background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.1}
+        .app-header .logo-text p{font-size:.65rem;color:var(--gray);font-weight:500}
+        .header-actions{display:flex;align-items:center;gap:8px}
+        .header-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--gray-light);background:var(--white);color:var(--dark);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.15s;font-size:1rem}
+        .header-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+        .back-link{display:inline-flex;align-items:center;gap:6px;color:var(--primary);text-decoration:none;font-size:.85rem;font-weight:600;padding:16px 0 8px}
+        .hero-card{background:linear-gradient(135deg,#10b981,#059669);border-radius:var(--radius);padding:28px 22px;color:#fff;margin-bottom:20px;position:relative;overflow:hidden}
+        .hero-card::before{content:'';position:absolute;top:-40%;right:-20%;width:180px;height:180px;background:rgba(255,255,255,.08);border-radius:50%}
+        .hero-card .badge{display:inline-block;font-size:.7rem;font-weight:700;background:rgba(255,255,255,.15);padding:4px 12px;border-radius:var(--radius-full);margin-bottom:10px;text-transform:uppercase}
+        .hero-card h1{font-size:1.4rem;font-weight:800;margin-bottom:6px;line-height:1.2}
+        .hero-card p{font-size:.85rem;opacity:.9;margin-bottom:14px}
+        .hero-card .btns{display:flex;gap:8px;flex-wrap:wrap}
+        .hero-card .btn{padding:9px 18px;border-radius:var(--radius-full);font-size:.8rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;border:none;cursor:pointer;font-family:inherit;transition:.15s}
+        .hero-card .btn-white{background:#fff;color:var(--secondary)}
+        .hero-card .btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
+        .section-title{font-size:1.1rem;font-weight:800;margin:20px 0 10px}
+        .pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+        .pricing-card{background:var(--white);border-radius:var(--radius-md);padding:18px 14px;border:1px solid var(--gray-light);box-shadow:var(--shadow);text-align:center;position:relative;transition:.15s}
+        .pricing-card:hover{box-shadow:var(--shadow-lg)}
+        .pricing-card.popular{border:2px solid var(--secondary)}
+        .pricing-card .pop-badge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--secondary);color:#fff;padding:3px 12px;border-radius:var(--radius-full);font-size:.6rem;font-weight:700;text-transform:uppercase}
+        .pricing-card h4{font-size:.9rem;font-weight:700;margin-bottom:6px}
+        .pricing-card .price{font-size:1.3rem;font-weight:800;color:var(--primary);margin-bottom:4px}
+        .pricing-card .desc{font-size:.72rem;color:var(--gray);margin-bottom:10px}
+        .pricing-card .btn-buy{width:100%;padding:9px;border:none;border-radius:var(--radius-md);background:var(--secondary);color:#fff;font-size:.78rem;font-weight:700;font-family:inherit;cursor:pointer;transition:.15s}
+        .pricing-card .btn-buy:hover{background:#059669}
+        .route-list{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+        .route-item{background:var(--white);border-radius:var(--radius-md);padding:14px;border:1px solid var(--gray-light);box-shadow:var(--shadow);display:flex;align-items:center;gap:12px}
+        .route-item .icon{width:40px;height:40px;border-radius:50%;background:rgba(16,185,129,.12);color:var(--secondary);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+        .route-item .info h4{font-size:.85rem;font-weight:700}
+        .route-item .info p{font-size:.72rem;color:var(--gray)}
+        .faq-item{background:var(--white);border-radius:var(--radius-md);border:1px solid var(--gray-light);box-shadow:var(--shadow);margin-bottom:8px;overflow:hidden}
+        .faq-q{padding:14px 16px;font-size:.85rem;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+        .faq-a{padding:0 16px;max-height:0;overflow:hidden;transition:max-height .3s;font-size:.8rem;color:var(--gray)}
+        .faq-item.active .faq-a{padding:0 16px 14px;max-height:200px}
+        .faq-q i{transition:.3s}
+        .faq-item.active .faq-q i{transform:rotate(180deg)}
+        .modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:500;justify-content:center;align-items:center;padding:16px}
+        .modal{background:var(--white);border-radius:var(--radius);width:100%;max-width:440px;padding:24px;position:relative;max-height:90vh;overflow-y:auto}
+        .modal-close{position:absolute;top:16px;right:16px;background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--gray)}
+        .modal h3{font-size:1.1rem;font-weight:800;margin-bottom:16px}
+        .form-group{margin-bottom:14px}
+        .form-group label{display:block;font-size:.8rem;font-weight:600;margin-bottom:4px}
+        .form-group input,.form-group select{width:100%;padding:10px 12px;border:1.5px solid var(--gray-light);border-radius:var(--radius-md);font-size:.85rem;font-family:inherit;background:var(--light);color:var(--dark)}
+        .form-group input:focus,.form-group select:focus{outline:none;border-color:var(--primary);background:var(--white)}
+        .btn-submit{width:100%;padding:12px;border:none;border-radius:var(--radius-md);background:var(--secondary);color:#fff;font-size:.9rem;font-weight:700;font-family:inherit;cursor:pointer;transition:.15s}
+        .btn-submit:hover{background:#059669}
+        .toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);z-index:600;padding:12px 20px;border-radius:var(--radius-md);font-weight:500;font-size:.85rem;box-shadow:var(--shadow-lg);animation:toastIn .4s;max-width:90%;text-align:center;color:#fff;background:var(--secondary)}
+        @keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(-30px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+        @keyframes toastOut{from{opacity:1;transform:translateX(-50%) translateY(0)}to{opacity:0;transform:translateX(-50%) translateY(-30px)}}
+        .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:200;background:var(--white);backdrop-filter:blur(20px);border-top:1px solid var(--gray-light);display:flex;justify-content:space-around;align-items:center;height:calc(var(--nav-height) + var(--safe-bottom));padding-bottom:var(--safe-bottom);box-shadow:0 -4px 20px rgba(0,0,0,.06)}
+        @media(min-width:600px){.bottom-nav{max-width:480px;left:50%;transform:translateX(-50%);border-radius:var(--radius) var(--radius) 0 0}}
+        .nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;color:var(--gray);font-size:.6rem;font-weight:500;cursor:pointer;padding:4px 10px;transition:.15s;text-decoration:none;min-width:56px}
+        .nav-item .nav-icon{font-size:1.25rem;transition:.15s}
+        .nav-item .nav-label{font-size:.6rem;text-transform:uppercase;letter-spacing:.3px}
+        .nav-item.active{color:var(--primary)}
+        .nav-item.active .nav-icon{transform:translateY(-3px)}
+        .nav-item:active{transform:scale(.92)}
+    </style>
+</head>
+<body>
+
+<header class="app-header">
+    <a href="index.html" class="logo">
+        <img src="https://i.postimg.cc/XJZv8RP1/Gemini-Generated-Image-urme86urme86urme.png" alt="LearnFund Africa">
+        <div class="logo-text">
+            <h1>LearnFund Africa</h1>
+            <p>Elimu. Fursa. Maisha.</p>
+        </div>
+    </a>
+    <div class="header-actions">
+        <button class="header-btn" onclick="toggleTheme()" id="themeBtn"><i class="fas fa-moon" id="themeIcon"></i></button>
+    </div>
+</header>
+
+<main class="container">
+    <a href="services.html" class="back-link"><i class="fas fa-arrow-left"></i> Huduma Zote</a>
+
+    <div class="hero-card">
+        <span class="badge"><i class="fas fa-bus"></i> Usafiri</span>
+        <h1>Fika Chuo Kila Siku</h1>
+        <p>Pass za usafiri kwa bei nafuu. QR scan, lipa kwa simu — hakuna kubishana na dereva.</p>
+        <div class="btns">
+            <button class="btn btn-white" onclick="openModal()"><i class="fas fa-qrcode"></i> Pata Pass</button>
+            <a href="#pricing" class="btn btn-outline"><i class="fas fa-tag"></i> Bei</a>
+        </div>
+    </div>
+
+    <div class="section-title" id="pricing">💰 Chagua Pass</div>
+    <div class="pricing-grid">
+        <div class="pricing-card">
+            <h4>Kila Safari</h4>
+            <div class="price">TZS 500+</div>
+            <div class="desc">Kulingana na umbali</div>
+            <button class="btn-buy" onclick="openModal()">Anza</button>
+        </div>
+        <div class="pricing-card popular">
+            <span class="pop-badge">Pendekezo</span>
+            <h4>Wiki 1</h4>
+            <div class="price">TZS 15,000</div>
+            <div class="desc">Safari zote bure</div>
+            <button class="btn-buy" onclick="openModal()">Nunua</button>
+        </div>
+        <div class="pricing-card">
+            <h4>Mwezi 1</h4>
+            <div class="price">TZS 50,000</div>
+            <div class="desc">Safari zote bure</div>
+            <button class="btn-buy" onclick="openModal()">Nunua</button>
+        </div>
+        <div class="pricing-card">
+            <h4>Semester</h4>
+            <div class="price">TZS 180,000</div>
+            <div class="desc">Muhula mzima</div>
+            <button class="btn-buy" onclick="openModal()">Nunua</button>
+        </div>
+    </div>
+
+    <div class="section-title">🗺️ Routes Zinazopatikana</div>
+    <div class="route-list">
+        <div class="route-item">
+            <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="info">
+                <h4>UDSM ↔ Mwenge</h4>
+                <p>Boda, shuttle, basi</p>
+            </div>
+        </div>
+        <div class="route-item">
+            <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="info">
+                <h4>CBE ↔ Mwenge</h4>
+                <p>Boda, shuttle</p>
+            </div>
+        </div>
+        <div class="route-item">
+            <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="info">
+                <h4>Arusha Tech ↔ Sakina</h4>
+                <p>Boda, shuttle</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-title">❓ Maswali</div>
+    <div class="faq-item">
+        <div class="faq-q">Natumiaje pass? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-a">Onyesha QR code kwa dereva, anascan, na bei inakatwa kiotomatiki. Hakuna cash!</div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-q">Nikipoteza pass? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-a">Ripoti mara moja kupitia app. Tutakupa pass mpya na salio lililobaki.</div>
+    </div>
+</main>
+
+<div class="modal-overlay" id="applyModal">
+    <div class="modal">
+        <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+        <h3>Pata CampusRide Pass</h3>
+        <form id="applyForm">
+            <div class="form-group"><label>Jina Kamili *</label><input type="text" required placeholder="Juma Hassan"></div>
+            <div class="form-group"><label>Namba ya Simu *</label><input type="tel" required placeholder="0712 345 678"></div>
+            <div class="form-group"><label>Taasisi *</label><input type="text" required placeholder="UDSM"></div>
+            <div class="form-group"><label>Aina ya Pass</label>
+                <select>
+                    <option>Kila Safari</option>
+                    <option>Wiki 1 (TZS 15,000)</option>
+                    <option>Mwezi 1 (TZS 50,000)</option>
+                    <option>Semester (TZS 180,000)</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Tuma</button>
+        </form>
+    </div>
+</div>
+
+<nav class="bottom-nav">
+    <a href="index.html" class="nav-item">
+        <span class="nav-icon"><i class="fas fa-home"></i></span>
+        <span class="nav-label">Mwanzo</span>
+    </a>
+    <a href="services.html" class="nav-item active">
+        <span class="nav-icon"><i class="fas fa-grip"></i></span>
+        <span class="nav-label">Huduma</span>
+    </a>
+    <a href="pilot.html" class="nav-item">
+        <span class="nav-icon"><i class="fas fa-flask"></i></span>
+        <span class="nav-label">Pilot</span>
+    </a>
+    <a href="nbc.html" class="nav-item">
+        <span class="nav-icon"><i class="fas fa-university"></i></span>
+        <span class="nav-label">NBC</span>
+    </a>
+    <a href="register.html" class="nav-item">
+        <span class="nav-icon"><i class="fas fa-user-plus"></i></span>
+        <span class="nav-label">Jisajili</span>
+    </a>
+</nav>
+
+<script>
+function toggleTheme(){
+    const isDark=document.documentElement.getAttribute('data-theme')==='dark';
+    if(isDark){document.documentElement.removeAttribute('data-theme');document.getElementById('themeIcon').className='fas fa-moon';localStorage.setItem('learnfund-theme','light');}
+    else{document.documentElement.setAttribute('data-theme','dark');document.getElementById('themeIcon').className='fas fa-sun';localStorage.setItem('learnfund-theme','dark');}
+}
+if(localStorage.getItem('learnfund-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');document.getElementById('themeIcon').className='fas fa-sun';}
+
+document.querySelectorAll('.faq-item').forEach(item=>{
+    item.querySelector('.faq-q').onclick=()=>item.classList.toggle('active');
+});
+
+const modal=document.getElementById('applyModal');
+function openModal(){modal.style.display='flex';document.body.style.overflow='hidden';}
+function closeModal(){modal.style.display='none';document.body.style.overflow='auto';}
+modal.onclick=e=>{if(e.target===modal)closeModal();};
+
+document.getElementById('applyForm').onsubmit=function(e){
+    e.preventDefault();closeModal();
+    const toast=document.createElement('div');toast.className='toast';
+    toast.textContent='Pass yako imeombwa! Tutawasiliana nawe.';
+    document.body.appendChild(toast);
+    setTimeout(()=>{toast.style.animation='toastOut .3s';setTimeout(()=>toast.remove(),300);},3000);
+    this.reset();
+};
+</script>
+</body>
+</html>

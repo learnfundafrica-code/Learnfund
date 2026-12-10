@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>LearnFund Africa — Elimu. Fursa. Maisha.</title>
+    <meta name="description" content="LearnFund Africa — Jukwaa la kidijitali linalounganisha wanafunzi na familia na huduma sahihi za kifedha kwa elimu.">
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/XJZv8RP1/Gemini-Generated-Image-urme86urme86urme.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+        :root{--primary:#4f46e5;--primary-dark:#3730a3;--secondary:#10b981;--accent:#f59e0b;--dark:#1f2937;--light:#f9fafb;--gray:#6b7280;--gray-light:#e5e7eb;--white:#fff;--shadow:0 4px 6px -1px rgba(0,0,0,.06);--shadow-lg:0 20px 30px -12px rgba(0,0,0,.12);--radius:18px;--radius-md:12px;--radius-full:9999px;--nav-height:72px;--header-height:64px;--safe-bottom:env(safe-area-inset-bottom,0px);--whatsapp:#25D366}
+        [data-theme="dark"]{--dark:#f5f7f4;--light:#0b0f1a;--white:#141a24;--gray:#a3adb5;--gray-light:#22303f}
+        html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+        body{font-family:'Inter',sans-serif;line-height:1.65;color:var(--dark);background:var(--light);padding-bottom:calc(var(--nav-height) + var(--safe-bottom) + 20px);transition:all .3s;overflow-x:hidden}
+        ::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:var(--gray-light);border-radius:var(--radius-full)}
+        .container{max-width:480px;margin:0 auto;padding:0 16px}
+        @media(min-width:600px){.container{max-width:600px}}
+        @media(min-width:900px){.container{max-width:900px}}
+        .app-header{position:sticky;top:0;z-index:100;background:var(--white);backdrop-filter:blur(20px);border-bottom:1px solid var(--gray-light);padding:0 16px;height:var(--header-height);display:flex;align-items:center;justify-content:space-between}
+        .app-header .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--dark)}
+        .app-header .logo img{height:38px;width:auto}
+        .app-header .logo-text h1{font-size:1.15rem;font-weight:800;background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.1}
+        .app-header .logo-text p{font-size:.65rem;color:var(--gray);font-weight:500}
+        .header-actions{display:flex;align-items:center;gap:8px}
+        .header-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--gray-light);background:var(--white);color:var(--dark);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.15s;font-size:1rem}
+        .header-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+        .hero-section{background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:var(--radius);padding:32px 24px 28px;margin:16px 0 20px;color:#fff;position:relative;overflow:hidden;min-height:200px}
+        .hero-section::before{content:'';position:absolute;top:-50%;right:-30%;width:200px;height:200px;background:rgba(255,255,255,.08);border-radius:50%;pointer-events:none}
+        .hero-section::after{content:'';position:absolute;bottom:-40%;left:-20%;width:150px;height:150px;background:rgba(255,255,255,.05);border-radius:50%;pointer-events:none}
+        .hero-section .hero-content{position:relative;z-index:2}
+        .hero-section .hero-eyebrow{display:inline-block;font-size:.7rem;font-weight:700;background:rgba(255,255,255,.15);padding:4px 12px;border-radius:var(--radius-full);margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px}
+        .hero-section h1{font-size:1.6rem;font-weight:800;margin-bottom:6px;line-height:1.2}
+        .hero-section .subtitle{font-size:.9rem;opacity:.9;margin-bottom:16px}
+        .hero-section .hero-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+        .hero-section .btn-hero{padding:10px 20px;border-radius:var(--radius-full);font-size:.85rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:.15s;border:none;cursor:pointer;font-family:inherit}
+        .hero-section .btn-hero-primary{background:#fff;color:var(--primary)}
+        .hero-section .btn-hero-primary:hover{background:var(--accent);color:var(--primary-dark)}
+        .hero-section .btn-hero-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
+        .hero-section .btn-hero-outline:hover{background:#fff;color:var(--primary);border-color:#fff}
+        .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+        .stat-card{background:var(--white);border-radius:var(--radius-md);padding:16px 8px;text-align:center;border:1px solid var(--gray-light);box-shadow:var(--shadow);transition:.15s}
+        .stat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+        .stat-card .stat-icon{font-size:1.5rem;color:var(--secondary);margin-bottom:4px}
+        .stat-card .stat-number{font-size:1.3rem;font-weight:800;color:var(--primary);line-height:1}
+        .stat-card .stat-label{font-size:.7rem;color:var(--gray);margin-top:4px;text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+        .section-title{font-size:1.15rem;font-weight:800;margin:24px 0 12px;color:var(--dark);display:flex;justify-content:space-between;align-items:center}
+        .section-title .see-all{font-size:.8rem;font-weight:600;color:var(--primary);text-decoration:none;display:flex;align-items:center;gap:4px}
+        .quick-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:20px}
+        .action-card{background:var(--white);border-radius:var(--radius-md);padding:18px 16px;border:1px solid var(--gray-light);text-decoration:none;color:var(--dark);display:flex;align-items:center;gap:12px;transition:.15s;box-shadow:var(--shadow)}
+        .action-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--primary)}
+        .action-card .action-icon{width:44px;height:44px;border-radius:var(--radius-md);background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+        .action-card .action-text h4{font-size:.9rem;font-weight:700;margin-bottom:2px}
+        .action-card .action-text p{font-size:.72rem;color:var(--gray)}
+        .services-scroll{display:flex;gap:12px;overflow-x:auto;padding:4px 0 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+        .services-scroll::-webkit-scrollbar{display:none}
+        .service-card-horizontal{min-width:240px;max-width:260px;flex-shrink:0;background:var(--white);border-radius:var(--radius-md);overflow:hidden;border:1px solid var(--gray-light);box-shadow:var(--shadow);scroll-snap-align:start;transition:.15s;text-decoration:none;color:var(--dark);cursor:pointer}
+        .service-card-horizontal:active{transform:scale(.98)}
+        .service-card-horizontal:hover{box-shadow:var(--shadow-lg)}
+        .service-card-horizontal .img-wrapper{position:relative;height:120px;overflow:hidden;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;font-size:42px;color:#fff}
+        .service-card-horizontal .img-wrapper .badge-verified{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.95);color:var(--primary);padding:3px 10px;border-radius:var(--radius-full);font-size:.65rem;font-weight:700;display:flex;align-items:center;gap:3px;text-transform:uppercase}
+        .service-card-horizontal .body{padding:12px 14px 14px}
+        .service-card-horizontal .body .type-tag{display:inline-block;background:rgba(16,185,129,.12);color:var(--secondary);padding:2px 10px;border-radius:var(--radius-full);font-size:.65rem;font-weight:700;margin-bottom:6px;text-transform:uppercase}
+        .service-card-horizontal .body h3{font-size:.9rem;font-weight:700;margin-bottom:4px}
+        .service-card-horizontal .body .location{font-size:.75rem;color:var(--gray);display:flex;align-items:center;gap:4px;margin-bottom:6px}
+        .service-card-horizontal .body .need{font-size:.72rem;color:var(--gray);display:flex;align-items:flex-start;gap:4px;padding-top:6px;border-top:1px dashed var(--gray-light)}
+        .service-card-horizontal .body .need i{color:var(--accent);margin-top:2px;flex-shrink:0}
+        .values-scroll{display:flex;gap:10px;overflow-x:auto;padding:4px 0 12px;scroll-snap-type:x mandatory}
+        .values-scroll::-webkit-scrollbar{display:none}
+        .value-card-mini{min-width:140px;flex-shrink:0;background:var(--white);border-radius:var(--radius-md);padding:16px 12px;text-align:center;border:1px solid var(--gray-light);box-shadow:var(--shadow);transition:.15s;scroll-snap-align:start}
+        .value-card-mini:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+        .value-card-mini i{font-size:1.5rem;color:var(--secondary);margin-bottom:6px;display:inline-block}
+        .value-card-mini h4{font-size:.85rem;font-weight:700;margin-bottom:4px}
+        .value-card-mini p{font-size:.7rem;color:var(--gray);line-height:1.4}
+        .cta-section{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;border-radius:var(--radius);padding:32px 24px;text-align:center;margin:24px 0 20px}
+        .cta-section h2{font-size:1.3rem;margin-bottom:8px;font-weight:800}
+        .cta-section p{font-size:.9rem;opacity:.92;margin-bottom:18px}
+        .cta-section .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+        .cta-section .btn{padding:11px 22px;border-radius:var(--radius-md);font-weight:600;font-size:.85rem;text-decoration:none;transition:.15s;display:inline-flex;align-items:center;gap:6px;border:none;cursor:pointer;font-family:inherit}
+        .cta-section .btn-white{background:#fff;color:var(--primary)}
+        .cta-section .btn-whatsapp{background:var(--whatsapp);color:#fff;border:2px solid var(--whatsapp)}
+        .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:200;background:var(--white);backdrop-filter:blur(20px);border-top:1px solid var(--gray-light);display:flex;justify-content:space-around;align-items:center;height:calc(var(--nav-height) + var(--safe-bottom));padding-bottom:var(--safe-bottom);box-shadow:0 -4px 20px rgba(0,0,0,.06)}
+        @media(min-width:600px){.bottom-nav{max-width:480px;left:50%;transform:translateX(-50%);border-radius:var(--radius) var(--radius) 0 0}}
+        .nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;color:var(--gray);font-size:.6rem;font-weight:500;cursor:pointer;padding:4px 10px;transition:.15s;text-decoration:none;min-width:56px}
+        .nav-item .nav-icon{font-size:1.25rem;transition:.15s}
+        .nav-item .nav-label{font-size:.6rem;text-transform:uppercase;letter-spacing:.3px}
+        .nav-item.active{color:var(--primary)}
+        .nav-item.active .nav-icon{transform:translateY(-3px)}
+        .nav-item:active{transform:scale(.92)}
+        .app-footer{background:var(--dark);color:#fff;padding:32px 16px 16px;margin-top:20px;border-radius:var(--radius) var(--radius) 0 0}
+        [data-theme="dark"] .app-footer{background:#060a12}
+        .footer-content{max-width:480px;margin:0 auto}
+        .footer-brand{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+        .footer-brand img{height:36px;filter:brightness(0) invert(1)}
+        .footer-brand h3{font-size:1rem;font-weight:700}
+        .footer-brand p{font-size:.75rem;opacity:.7}
+        .footer-links{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:16px 0}
+        .footer-col h4{font-size:.8rem;margin-bottom:8px;opacity:.9}
+        .footer-col ul{list-style:none}
+        .footer-col li{margin-bottom:6px}
+        .footer-col a{color:#c6cfc8;text-decoration:none;font-size:.8rem;transition:.15s}
+        .footer-col a:hover{color:#fff}
+        .footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:12px;margin-top:12px;text-align:center;font-size:.72rem;opacity:.7}
+        .footer-social{display:flex;gap:10px;margin-top:12px}
+        .footer-social a{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;transition:.15s;font-size:.85rem}
+        .footer-social a:hover{background:var(--secondary);transform:translateY(-2px)}
+        .toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);z-index:400;padding:12px 20px;border-radius:var(--radius-md);font-weight:500;font-size:.85rem;box-shadow:var(--shadow-lg);animation:toastIn .4s cubic-bezier(.16,1,.3,1);max-width:90%;text-align:center;display:flex;align-items:center;gap:8px;color:#fff}
+        .toast-success{background:var(--secondary)}
+        .toast-info{background:var(--primary)}
+        @keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(-30px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+        @keyframes toastOut{from{opacity:1;transform:translateX(-50%) translateY(0)}to{opacity:0;transform:translateX(-50%) translateY(-30px)}}
+        @media(max-width:380px){.hero-section h1{font-size:1.3rem}.quick-actions{grid-template-columns:1fr}.stats-row{grid-template-columns:repeat(3,1fr);gap:6px}.stat-card{padding:12px 4px}.stat-card .stat-number{font-size:1.1rem}.stat-card .stat-label{font-size:.6rem}.action-card{padding:14px 12px}.action-card .action-icon{width:36px;height:36px;font-size:.95rem}.action-card .action-text h4{font-size:.82rem}}
+        @media(min-width:481px){.container{padding:0 24px}.service-card-horizontal{min-width:260px;max-width:280px}}
+    </style>
+</head>
+<body>
+
+<header class="app-header">
+    <a href="index.html" class="logo">
+        <img src="https://i.postimg.cc/XJZv8RP1/Gemini-Generated-Image-urme86urme86urme.png" alt="LearnFund Africa">
+        <div class="logo-text">
+            <h1>LearnFund Africa</h1>
+            <p>Elimu. Fursa. Maisha.</p>
+        </div>
+    </a>
+    <div class="header-actions">
+        <button class="header-btn" onclick="toggleTheme()" id="themeBtn" aria-label="Badilisha mwonekano">
+            <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="hero-section">
+        <div class="hero-content">
+            <span class="hero-eyebrow"><i class="fas fa-flask"></i> UDSM UCC Pilot</span>
+            <h1>Elimu. Fursa. Maisha.</h1>
+            <p class="subtitle">Jukwaa la kidijitali linalounganisha wanafunzi na familia na huduma sahihi za kifedha kwa elimu.</p>
+            <div class="hero-btns">
+                <a href="register.html" class="btn-hero btn-hero-primary">
+                    <i class="fas fa-plus-circle"></i> Jisajili Sasa
+                </a>
+                <a href="services.html" class="btn-hero btn-hero-outline">
+                    <i class="fas fa-grip"></i> Huduma Zetu
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats-row">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-user-graduate"></i></div>
+            <div class="stat-number">0</div>
+            <div class="stat-label">Wanafunzi</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-hand-holding-usd"></i></div>
+            <div class="stat-number">0</div>
+            <div class="stat-label">Huduma</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-handshake"></i></div>
+            <div class="stat-number">0</div>
+            <div class="stat-label">Washirika</div>
+        </div>
+    </div>
+
+    <div class="section-title">
+        <span>⚡ Anza Haraka</span>
+    </div>
+    <div class="quick-actions">
+        <a href="CampusHousingCredit.html" class="action-card">
+            <div class="action-icon"><i class="fas fa-home"></i></div>
+            <div class="action-text">
+                <h4>Housing Credit</h4>
+                <p>Deposit financing</p>
+            </div>
+        </a>
+        <a href="CampusRideTransportPass.html" class="action-card">
+            <div class="action-icon"><i class="fas fa-bus"></i></div>
+            <div class="action-text">
+                <h4>CampusRide</h4>
+                <p>Transport pass</p>
+            </div>
+        </a>
+        <a href="EduStoreMarketplace.html" class="action-card">
+            <div class="action-icon"><i class="fas fa-shopping-bag"></i></div>
+            <div class="action-text">
+                <h4>EduStore</h4>
+                <p>Lipa baadaye</p>
+            </div>
+        </a>
+        <a href="EmergencyFundAccess.html" class="action-card">
+            <div class="action-icon"><i class="fas fa-ambulance"></i></div>
+            <div class="action-text">
+                <h4>Emergency Fund</h4>
+                <p>24/7 msaada</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="section-title">
+        <span>🎓 Huduma Zetu</span>
+        <a href="services.html" class="see-all">Zote <i class="fas fa-chevron-right"></i></a>
+    </div>
+    <div class="services-scroll" id="servicesScroll"></div>
+
+    <div class="section-title">
+        <span>💚 Maadili Yetu</span>
+    </div>
+    <div class="values-scroll">
+        <div class="value-card-mini">
+            <i class="fas fa-eye"></i>
+            <h4>Uwazi</h4>
+            <p>Kila kitu kinaonekana</p>
+        </div>
+        <div class="value-card-mini">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h4>Heshima</h4>
+            <p>Wanafunzi kwanza</p>
+        </div>
+        <div class="value-card-mini">
+            <i class="fas fa-shield-alt"></i>
+            <h4>Uthibitisho</h4>
+            <p>Huduma zinathibitishwa</p>
+        </div>
+        <div class="value-card-mini">
+            <i class="fas fa-users"></i>
+            <h4>Jamii</h4>
+            <p>Ya kila mtu</p>
+        </div>
+    </div>
+
+    <div class="cta-section">
+        <h2>Kuwa Sehemu ya Mwanzo</h2>
+        <p>Iwe wewe ni mwanafunzi, mzazi, au mshirika — kuna nafasi yako hapa.</p>
+        <div class="btns">
+            <a href="register.html" class="btn btn-white">
+                <i class="fas fa-plus-circle"></i> Jisajili
+            </a>
+            <a href="https://wa.me/255610222824?text=Habari%20LearnFund%20Africa" target="_blank" class="btn btn-whatsapp">
+                <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+        </div>
+    </div>
+
+</main>
+
+<footer class="app-footer">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <img src="https://i.postimg.cc/XJZv8RP1/Gemini-Generated-Image-urme86urme86urme.png" alt="LearnFund Africa">
+            <div>
+                <h3>LearnFund Africa</h3>
+                <p>Elimu. Fursa. Maisha.</p>
+            </div>
+        </div>
+        <div class="footer-links">
+            <div class="footer-col">
+                <h4>Gundua</h4>
+                <ul>
+                    <li><a href="index.html">Mwanzo</a></li>
+                    <li><a href="services.html">Huduma</a></li>
+                    <li><a href="pilot.html">Pilot</a></li>
+                    <li><a href="nbc.html">NBC</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Shiriki</h4>
+                <ul>
+                    <li><a href="register.html">Jisajili</a></li>
+                    <li><a href="contact.html">Wasiliana</a></li>
+                    <li><a href="https://wa.me/255610222824" target="_blank">WhatsApp</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-social">
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 LearnFund Africa. Pendekezo la Dhana.</p>
+        </div>
+    </div>
+</footer>
+
+<nav class="bottom-nav">
+    <a href="index.html" class="nav-item active">
+        <span class="nav-icon"><i class="fas fa-home"></i></span>
+        <span class="nav-label">Mwanzo</span>
+    </a>
+    <a href="services.html" class="nav-item">
+        <span class="nav-icon"><i class="fas fa-grip"></i></span>
+        <span class="nav-label">Huduma</span>
+    </a>
+    <a href="pilot.html" class="nav-item">
+        <span class="nav-icon"><i class="fas fa-flask"></i></span>
+        <span class="nav-label">Pilot</span>
+    </a>
+    <a href="nbc.html" class="nav-item">
+        <span class="nav-icon"><i class="fas fa-university"></i></span>
+        <span class="nav-label">NBC</span>
+    </a>
+    <a href="register.html" class="nav-item">
+        <span class="nav-icon"><i class="fas fa-user-plus"></i></span>
+        <span class="nav-label">Jisajili</span>
+    </a>
+</nav>
+
+<script>
+const SERVICES = [
+    {name:"Campus Housing Credit",type:"Makazi",location:"Hostels zilizothibitishwa",needs:"Deposit financing",icon:"fa-home",link:"CampusHousingCredit.html"},
+    {name:"CampusRide Transport",type:"Usafiri",location:"QR passes",needs:"Bei kwa route",icon:"fa-bus",link:"CampusRideTransportPass.html"},
+    {name:"EduStore Marketplace",type:"Manunuzi",location:"Laptops, vitabu",needs:"Lipa baadaye",icon:"fa-shopping-bag",link:"EduStoreMarketplace.html"},
+    {name:"Emergency Fund",type:"Dharura",location:"24/7 support",needs:"Mikopo midogo",icon:"fa-ambulance",link:"EmergencyFundAccess.html"},
+    {name:"SkillPass",type:"Ujuzi",location:"Certifications",needs:"Lipa baada ya kazi",icon:"fa-graduation-cap",link:"LearnFundSkillPass.html"}
+];
+function renderServices(){
+    const scroll=document.getElementById('servicesScroll');
+    if(!scroll)return;
+    scroll.innerHTML=SERVICES.map(s=>`
+        <a href="${s.link}" class="service-card-horizontal">
+            <div class="img-wrapper">
+                <i class="fas ${s.icon}"></i>
+                <span class="badge-verified"><i class="fas fa-check-circle"></i> LearnFund</span>
+            </div>
+            <div class="body">
+                <span class="type-tag">${s.type}</span>
+                <h3>${s.name}</h3>
+                <div class="location"><i class="fas fa-map-pin"></i> ${s.location}</div>
+                <div class="need"><i class="fas fa-hand-holding-heart"></i> ${s.needs}</div>
+            </div>
+        </a>
+    `).join('');
+}
+function toggleTheme(){
+    const isDark=document.documentElement.getAttribute('data-theme')==='dark';
+    if(isDark){
+        document.documentElement.removeAttribute('data-theme');
+        document.getElementById('themeIcon').className='fas fa-moon';
+        localStorage.setItem('learnfund-theme','light');
+    }else{
+        document.documentElement.setAttribute('data-theme','dark');
+        document.getElementById('themeIcon').className='fas fa-sun';
+        localStorage.setItem('learnfund-theme','dark');
+    }
+}
+document.addEventListener('DOMContentLoaded',function(){
+    if(localStorage.getItem('learnfund-theme')==='dark'){
+        document.documentElement.setAttribute('data-theme','dark');
+        document.getElementById('themeIcon').className='fas fa-sun';
+    }
+    renderServices();
+});
+</script>
+</body>
+</html>

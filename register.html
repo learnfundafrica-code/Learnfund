@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Jisajili — LearnFund Africa</title>
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/XJZv8RP1/Gemini-Generated-Image-urme86urme86urme.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+        :root{--primary:#4f46e5;--primary-dark:#3730a3;--secondary:#10b981;--accent:#f59e0b;--dark:#1f2937;--light:#f9fafb;--gray:#6b7280;--gray-light:#e5e7eb;--white:#fff;--shadow:0 4px 6px -1px rgba(0,0,0,.06);--shadow-lg:0 20px 30px -12px rgba(0,0,0,.12);--radius:18px;--radius-md:12px;--radius-full:9999px;--nav-height:72px;--header-height:64px;--safe-bottom:env(safe-area-inset-bottom,0px)}
+        [data-theme="dark"]{--dark:#f5f7f4;--light:#0b0f1a;--white:#141a24;--gray:#a3adb5;--gray-light:#22303f}
+        html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+        body{font-family:'Inter',sans-serif;line-height:1.65;color:var(--dark);background:var(--light);padding-bottom:calc(var(--nav-height) + var(--safe-bottom) + 20px);transition:all .3s;overflow-x:hidden}
+        .container{max-width:480px;margin:0 auto;padding:0 16px}
+        @media(min-width:600px){.container{max-width:600px}}
+        .app-header{position:sticky;top:0;z-index:100;background:var(--white);backdrop-filter:blur(20px);border-bottom:1px solid var(--gray-light);padding:0 16px;height:var(--header-height);display:flex;align-items:center;justify-content:space-between}
+        .app-header .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--dark)}
+        .app-header .logo img{height:38px;width:auto}
+        .app-header .logo-text h1{font-size:1.15rem;font-weight:800;background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.1}
+        .app-header .logo-text p{font-size:.65rem;color:var(--gray);font-weight:500}
+        .header-actions{display:flex;align-items:center;gap:8px}
+        .header-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--gray-light);background:var(--white);color:var(--dark);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.15s;font-size:1rem}
+        .header-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+        .page-title{padding:20px 0 10px}
+        .page-title h1{font-size:1.5rem;font-weight:800;margin-bottom:4px}
+        .page-title p{font-size:.85rem;color:var(--gray)}
+        .form-card{background:var(--white);border-radius:var(--radius);padding:24px;border:1px solid var(--gray-light);box-shadow:var(--shadow);margin-bottom:20px}
+        .form-group{margin-bottom:18px}
+        .form-group label{display:block;font-size:.85rem;font-weight:600;margin-bottom:6px}
+        .form-group label .req{color:#dc2626}
+        .form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 14px;border:1.5px solid var(--gray-light);border-radius:var(--radius-md);font-size:.9rem;font-family:inherit;background:var(--light);color:var(--dark);transition:.15s}
+        .form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--primary);background:var(--white)}
+        .form-group textarea{resize:vertical;min-height:80px}
+        .form-group .hint{font-size:.7rem;color:var(--gray);margin-top:4px}
+        .btn-submit{width:100%;padding:14px;border:none;border-radius:var(--radius-md);background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;font-size:.95rem;font-weight:700;font-family:inherit;cursor:pointer;transition:.15s;display:flex;align-items:center;justify-content:center;gap:8px}
+        .btn-submit:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(79,70,229,.35)}
+        .btn-submit:active{transform:scale(.98)}
+        .form-note{font-size:.72rem;color:var(--gray);text-align:center;margin-top:16px;line-height:1.5}
+        .toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);z-index:400;padding:12px 20px;border-radius:var(--radius-md);font-weight:500;font-size:.85rem;box-shadow:var(--shadow-lg);animation:toastIn .4s cubic-bezier(.16,1,.3,1);max-width:90%;text-align:center;color:#fff;background:var(--secondary)}
+        @keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(-30px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+        @keyframes toastOut{from{opacity:1;transform:translateX(-50%) translateY(0)}to{opacity:0;transform:translateX(-50%) translateY(-30px)}}
+        .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:200;background:var(--white);backdrop-filter:blur(20px);border-top:1px solid var(--gray-light);display:flex;justify-content:space-around;align-items:center;height:calc(var(--nav-height) + var(--safe-bottom));padding-bottom:var(--safe-bottom);box-shadow:0 -4px 20px rgba(0,0,0,.06)}
+        @media(min-width:600px){.bottom-nav{max-width:480px;left:50%;transform:translateX(-50%);border-radius:var(--radius) var(--radius) 0 0}}
+        .nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;color:var(--gray);font-size:.6rem;font-weight:500;cursor:pointer;padding:4px 10px;transition:.15s;text-decoration:none;min-width:56px}
+        .nav-item .nav-icon{font-size:1.25rem;transition:.15s}
+        .nav-item .nav-label{font-size:.6rem;text-transform:uppercase;letter-spacing:.3px}
+        .nav-item.active{color:var(--primary)}
+        .nav-item.active .nav-icon{transform:translateY(-3px)}
+        .nav-item:active{transform:scale(.92)}
+    </style>
+</head>
+<body>
+
+<header class="app-header">
+    <a href="index.html" class="logo">
+        <img src="https://i.postimg.cc/XJZv8RP1/Gemini-Generated-Image-urme86urme86urme.png" alt="LearnFund Africa">
+        <div class="logo-text">
+            <h1>LearnFund Africa</h1>
+            <p>Elimu. Fursa. Maisha.</p>
+        </div>
+    </a>
+    <div class="header-actions">
+        <button class="header-btn" onclick="toggleTheme()" id="themeBtn"><i class="fas fa-moon" id="themeIcon"></i></button>
+    </div>
+</header>
+
+<main class="container">
+    <div class="page-title">
+        <h1>Jisajili</h1>
+        <p>Jaza fomu hii kuanza na LearnFund Africa</p>
+    </div>
+
+    <div class="form-card">
+        <form id="regForm">
+            <div class="form-group">
+                <label>Jina Kamili <span class="req">*</span></label>
+                <input type="text" name="name" required placeholder="Mfano: Juma Hassan">
+            </div>
+            <div class="form-group">
+                <label>Namba ya Simu <span class="req">*</span></label>
+                <input type="tel" name="phone" required placeholder="Mfano: 0712 345 678">
+            </div>
+            <div class="form-group">
+                <label>Barua Pepe</label>
+                <input type="email" name="email" placeholder="Mfano: juma@gmail.com">
+            </div>
+            <div class="form-group">
+                <label>Taasisi <span class="req">*</span></label>
+                <select name="institution" required>
+                    <option value="">— Chagua taasisi —</option>
+                    <option>UDSM (University of Dar es Salaam)</option>
+                    <option>CBE (College of Business Education)</option>
+                    <option>Mzumbe University</option>
+                    <option>Arusha Technical College</option>
+                    <option>Mwanza University</option>
+                    <option>Nyingine</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Una jukumu gani? <span class="req">*</span></label>
+                <select name="role" required>
+                    <option value="">— Chagua jukumu —</option>
+                    <option>Mwanafunzi</option>
+                    <option>Mzazi / Mlezi</option>
+                    <option>Mwalimu / Msimamizi</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Huduma unayohitaji <span class="req">*</span></label>
+                <select name="service" required>
+                    <option value="">— Chagua huduma —</option>
+                    <option>Campus Housing Credit</option>
+                    <option>CampusRide Transport</option>
+                    <option>EduStore Marketplace</option>
+                    <option>Emergency Fund</option>
+                    <option>SkillPass</option>
+                    <option>Zaidi ya moja</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Eleza hitaji lako kwa ufupi</label>
+                <textarea name="need" placeholder="Mfano: Nahitaji msaada wa deposit ya hostel..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit">
+                <i class="fas fa-paper-plane"></i> Tuma Maombi
+            </button>
+            <p class="form-note">Kutuma fomu hii hakuhakikishii kupata huduma. Tutawasiliana nawe kwa maelezo zaidi.</p>
+        </form>
+    </div>
+</main>
+
+<nav class="bottom-nav">
+    <a href="index.html" class="nav-item">
+        <span class="nav-icon"><i class="fas fa-home"></i></span>
+        <span class="nav-label">Mwanzo</span>
+    </a>
+    <a href="services.html" class="nav-item">
+        <span class="nav-icon"><i class="fas fa-grip"></i></span>
+        <span class="nav-label">Huduma</span>
+    </a>
+    <a href="pilot.html" class="nav-item">
+        <span class="nav-icon"><i class="fas fa-flask"></i></span>
+        <span class="nav-label">Pilot</span>
+    </a>
+    <a href="nbc.html" class="nav-item">
+        <span class="nav-icon"><i class="fas fa-university"></i></span>
+        <span class="nav-label">NBC</span>
+    </a>
+    <a href="register.html" class="nav-item active">
+        <span class="nav-icon"><i class="fas fa-user-plus"></i></span>
+        <span class="nav-label">Jisajili</span>
+    </a>
+</nav>
+
+<script>
+function toggleTheme(){
+    const isDark=document.documentElement.getAttribute('data-theme')==='dark';
+    if(isDark){document.documentElement.removeAttribute('data-theme');document.getElementById('themeIcon').className='fas fa-moon';localStorage.setItem('learnfund-theme','light');}
+    else{document.documentElement.setAttribute('data-theme','dark');document.getElementById('themeIcon').className='fas fa-sun';localStorage.setItem('learnfund-theme','dark');}
+}
+if(localStorage.getItem('learnfund-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');document.getElementById('themeIcon').className='fas fa-sun';}
+
+document.getElementById('regForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    const toast=document.createElement('div');
+    toast.className='toast';
+    toast.textContent='Asante! Maombi yako yamepokelewa. Tutawasiliana nawe hivi karibuni.';
+    document.body.appendChild(toast);
+    setTimeout(()=>{toast.style.animation='toastOut .3s ease';setTimeout(()=>toast.remove(),300);},3000);
+    this.reset();
+});
+</script>
+</body>
+</html>

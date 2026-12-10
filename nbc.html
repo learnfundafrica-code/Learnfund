@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NBC — LearnFund Africa</title>
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/XJZv8RP1/Gemini-Generated-Image-urme86urme86urme.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+        :root{--primary:#4f46e5;--primary-dark:#3730a3;--secondary:#10b981;--accent:#f59e0b;--dark:#1f2937;--light:#f9fafb;--gray:#6b7280;--gray-light:#e5e7eb;--white:#fff;--shadow:0 4px 6px -1px rgba(0,0,0,.06);--shadow-lg:0 20px 30px -12px rgba(0,0,0,.12);--radius:18px;--radius-md:12px;--radius-full:9999px;--nav-height:72px;--header-height:64px;--safe-bottom:env(safe-area-inset-bottom,0px)}
+        [data-theme="dark"]{--dark:#f5f7f4;--light:#0b0f1a;--white:#141a24;--gray:#a3adb5;--gray-light:#22303f}
+        html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+        body{font-family:'Inter',sans-serif;line-height:1.65;color:var(--dark);background:var(--light);padding-bottom:calc(var(--nav-height) + var(--safe-bottom) + 20px);transition:all .3s;overflow-x:hidden}
+        .container{max-width:480px;margin:0 auto;padding:0 16px}
+        @media(min-width:600px){.container{max-width:600px}}
+        .app-header{position:sticky;top:0;z-index:100;background:var(--white);backdrop-filter:blur(20px);border-bottom:1px solid var(--gray-light);padding:0 16px;height:var(--header-height);display:flex;align-items:center;justify-content:space-between}
+        .app-header .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--dark)}
+        .app-header .logo img{height:38px;width:auto}
+        .app-header .logo-text h1{font-size:1.15rem;font-weight:800;background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.1}
+        .app-header .logo-text p{font-size:.65rem;color:var(--gray);font-weight:500}
+        .header-actions{display:flex;align-items:center;gap:8px}
+        .header-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--gray-light);background:var(--white);color:var(--dark);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.15s;font-size:1rem}
+        .header-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+        .page-title{padding:20px 0 10px}
+        .page-title h1{font-size:1.5rem;font-weight:800;margin-bottom:4px}
+        .page-title p{font-size:.85rem;color:var(--gray)}
+        .card{background:var(--white);border-radius:var(--radius);padding:22px;border:1px solid var(--gray-light);box-shadow:var(--shadow);margin-bottom:16px}
+        .card h3{font-size:1rem;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+        .card h3 i{color:var(--primary)}
+        .card p{font-size:.82rem;color:var(--gray);margin-bottom:10px}
+        .card ul{list-style:none;padding-left:0}
+        .card ul li{font-size:.82rem;color:var(--gray);padding:6px 0;display:flex;align-items:flex-start;gap:8px;border-bottom:1px solid var(--gray-light)}
+        .card ul li:last-child{border-bottom:none}
+        .card ul li i{color:var(--secondary);margin-top:3px;font-size:.7rem}
+        .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:200;background:var(--white);backdrop-filter:blur(20px);border-top:1px solid var(--gray-light);display:flex;justify-content:space-around;align-items:center;height:calc(var(--nav-height) + var(--safe-bottom));padding-bottom:var(--safe-bottom);box-shadow:0 -4px 20px rgba(0,0,0,.06)}
+        @media(min-width:600px){.bottom-nav{max-width:480px;left:50%;transform:translateX(-50%);border-radius:var(--radius) var(--radius) 0 0}}
+        .nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;color:var(--gray);font-size:.6rem;font-weight:500;cursor:pointer;padding:4px 10px;transition:.15s;text-decoration:none;min-width:56px}
+        .nav-item .nav-icon{font-size:1.25rem;transition:.15s}
+        .nav-item .nav-label{font-size:.6rem;text-transform:uppercase;letter-spacing:.3px}
+        .nav-item.active{color:var(--primary)}
+        .nav-item.active .nav-icon{transform:translateY(-3px)}
+        .nav-item:active{transform:scale(.92)}
+    </style>
+</head>
+<body>
+
+<header class="app-header">
+    <a href="index.html" class="logo">
+        <img src="https://i.postimg.cc/XJZv8RP1/Gemini-Generated-Image-urme86urme86urme.png" alt="LearnFund Africa">
+        <div class="logo-text">
+            <h1>LearnFund Africa</h1>
+            <p>Elimu. Fursa. Maisha.</p>
+        </div>
+    </a>
+    <div class="header-actions">
+        <button class="header-btn" onclick="toggleTheme()" id="themeBtn"><i class="fas fa-moon" id="themeIcon"></i></button>
+    </div>
+</header>
+
+<main class="container">
+    <div class="page-title">
+        <h1>Kuhusu NBC</h1>
+        <p>National Bank of Commerce — mshirika wetu</p>
+    </div>
+
+    <div class="card">
+        <h3><i class="fas fa-university"></i> NBC ni Nini?</h3>
+        <p>NBC (National Bank of Commerce) ni benki ya kibiashara nchini Tanzania. Ni mshirika wetu wa kifedha katika pilot hii.</p>
+    </div>
+
+    <div class="card">
+        <h3><i class="fas fa-handshake"></i> Ushirikiano Wetu</h3>
+        <ul>
+            <li><i class="fas fa-check"></i> Uthibitisho wa wanafunzi</li>
+            <li><i class="fas fa-check"></i> Ufuatiliaji wa malipo</li>
+            <li><i class="fas fa-check"></i> Usalama wa fedha</li>
+            <li><i class="fas fa-check"></i> Ripoti za mikopo</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3><i class="fas fa-shield-alt"></i> Kwa Nini NBC?</h3>
+        <p>NBC ina uzoefu wa muda mrefu katika huduma za kifedha Tanzania. Ushirikiano huu unahakikisha usalama wa fedha na uaminifu kwa wanafunzi.</p>
+    </div>
+
+    <div class="card">
+        <h3><i class="fas fa-info-circle"></i> Huduma Zinazohusiana</h3>
+        <ul>
+            <li><i class="fas fa-check"></i> Akaunti za wanafunzi</li>
+            <li><i class="fas fa-check"></i> Mikopo midogo</li>
+            <li><i class="fas fa-check"></i> Malipo kwa simu</li>
+        </ul>
+    </div>
+</main>
+
+<nav class="bottom-nav">
+    <a href="index.html" class="nav-item">
+        <span class="nav-icon"><i class="fas fa-home"></i></span>
+        <span class="nav-label">Mwanzo</span>
+    </a>
+    <a href="services.html" class="nav-item">
+        <span class="nav-icon"><i class="fas fa-grip"></i></span>
+        <span class="nav-label">Huduma</span>
+    </a>
+    <a href="pilot.html" class="nav-item">
+        <span class="nav-icon"><i class="fas fa-flask"></i></span>
+        <span class="nav-label">Pilot</span>
+    </a>
+    <a href="nbc.html" class="nav-item active">
+        <span class="nav-icon"><i class="fas fa-university"></i></span>
+        <span class="nav-label">NBC</span>
+    </a>
+    <a href="register.html" class="nav-item">
+        <span class="nav-icon"><i class="fas fa-user-plus"></i></span>
+        <span class="nav-label">Jisajili</span>
+    </a>
+</nav>
+
+<script>
+function toggleTheme(){
+    const isDark=document.documentElement.getAttribute('data-theme')==='dark';
+    if(isDark){document.documentElement.removeAttribute('data-theme');document.getElementById('themeIcon').className='fas fa-moon';localStorage.setItem('learnfund-theme','light');}
+    else{document.documentElement.setAttribute('data-theme','dark');document.getElementById('themeIcon').className='fas fa-sun';localStorage.setItem('learnfund-theme','dark');}
+}
+if(localStorage.getItem('learnfund-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');document.getElementById('themeIcon').className='fas fa-sun';}
+</script>
+</body>
+</html>
